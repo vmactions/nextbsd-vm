@@ -14,3 +14,7 @@
             arch: loongarch64
           - release: "continuous"
             arch: armv7
+          - release: "continuous"
+            arch: powerpc
+          - release: "continuous"
+            arch: alpha
