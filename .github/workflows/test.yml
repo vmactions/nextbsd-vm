@@ -119,7 +119,7 @@ jobs:
     - name: Test in NextBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":["rsync","scp","nfs","tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -271,7 +271,7 @@ jobs:
     - name: Test in NextBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":["rsync","scp","nfs","tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -486,7 +486,7 @@ jobs:
     - name: Test in NextBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":["rsync","scp","nfs","tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -616,7 +616,7 @@ jobs:
     - name: Test in NextBSD
       if: ${{ contains('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":["rsync","scp","nfs","tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}', 'tar') }}
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         mem: 4096
         debug: true
@@ -683,7 +683,7 @@ jobs:
     - name: Test in NextBSD
       if: ${{ contains('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":["rsync","scp","nfs","tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}', '9p') }}
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         mem: 4096
         debug: true
@@ -791,7 +791,7 @@ jobs:
     - name: Test in NextBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":["rsync","scp","nfs","tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -894,7 +894,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in NextBSD
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
@@ -976,7 +976,7 @@ jobs:
         echo "LOOKUP=$lookup" >>"$GITHUB_ENV"
     - name: Test in NextBSD
       continue-on-error: true
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         debug: true
         dns-server: ${{ env.DNS_SERVER }}
@@ -1068,7 +1068,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in NextBSD
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -1116,7 +1116,7 @@ jobs:
     - name: Test in NextBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":["rsync","scp","nfs","tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1233,7 +1233,7 @@ jobs:
     - name: Test in NextBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":["rsync","scp","nfs","tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         mem: 4096
         debug: true
@@ -1293,7 +1293,7 @@ jobs:
     - name: Test in NextBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":["rsync","scp","nfs","tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         mem: 4096
         debug: true
@@ -1371,7 +1371,7 @@ jobs:
     - name: Test in NextBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":["rsync","scp","nfs","tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         mem: 4096
         debug: true
@@ -1430,7 +1430,7 @@ jobs:
     - name: Test in NextBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":["rsync","scp","nfs","tar"],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[],"powerpc":[],"alpha":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         mem: 4096
         debug: true
@@ -1502,7 +1502,7 @@ jobs:
     - name: Test in NextBSD
       id: testerr
       continue-on-error: true
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -1548,7 +1548,7 @@ jobs:
     - name: Test in NextBSD
       id: testpass
       continue-on-error: true
-      uses: vmactions/nextbsd-vm@ed42a292928e3384654fb78ab5b60f1cd4cfc8ce
+      uses: vmactions/nextbsd-vm@f0ab4f1bfc0b538c729b35da2d5ad4cc43f31b47
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and
